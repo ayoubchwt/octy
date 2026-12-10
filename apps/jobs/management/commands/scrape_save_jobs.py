@@ -6,4 +6,4 @@ class Command(BaseCommand) :
     help = "Run the scraper pipeline and save cleaned jobs to database." 
     def handle(self, *args , **options) : 
         cleaned_jobs = asyncio.run(scrape_all())
-        JobService.job_batch_create(scraped_jobs = cleaned_jobs)
+        JobService.job_batch_create(scraped_jobs = cleaned_jobs)  

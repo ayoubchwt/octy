@@ -1,5 +1,4 @@
 from django.db import transaction
-from infrastructure.scraper.schemas.job import Job as ScrapedJob
 from .models import Job
 
 class JobService : 
