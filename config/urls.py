@@ -16,7 +16,11 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
-
+from apps.jobs.api import router as job_router
+from ninja import NinjaAPI
+api = NinjaAPI(title="Octy",version="1.0.0")
+api.add_router("/jobs", job_router)
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path('api/', api.urls)
 ]
